@@ -2,13 +2,16 @@ import { Injectable } from '@nestjs/common';
 import { MetricType } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateMetricDto } from './dto';
+import { AlertsService } from '../alerts/alerts.service';
 
 @Injectable()
 export class MetricsService {
-  constructor(private prisma: PrismaService) {}
+    constructor(private prisma: PrismaService, private alerts: AlertsService) {}
 
-  create(dto: CreateMetricDto) {
-    return this.prisma.metric.create({ data: dto });
+  async create(dto: CreateMetricDto) {
+    const metric = await this.prisma.metric.create({ data: dto });
+    await this.alerts.evaluate(metric);
+    return metric;
   }
 
   async simulate(serverId: number) {

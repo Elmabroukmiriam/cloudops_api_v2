@@ -7,9 +7,10 @@ import { ProjectsModule } from './projects/projects.module';
 import { ServersModule } from './servers/servers.module';
 import { MetricsModule } from './metrics/metrics.module';
 import { ApplicationsModule } from './applications/applications.module';
+import { AlertsModule } from './alerts/alerts.module';
 
 @Module({
-  imports: [PrismaModule, AuthModule, ProjectsModule, ServersModule, MetricsModule, ApplicationsModule],
+  imports: [PrismaModule, AuthModule, ProjectsModule, ServersModule, MetricsModule, ApplicationsModule, AlertsModule],
   controllers: [AppController],
   providers: [AppService],
 })
