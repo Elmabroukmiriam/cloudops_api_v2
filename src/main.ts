@@ -17,6 +17,7 @@ async function bootstrap() {
     .setDescription('Gestion des projets, serveurs, applications et alertes')
     .setVersion('1.0')
     .addBearerAuth()
+    .addSecurityRequirements('bearer')
     .build();
   SwaggerModule.setup('api', app, SwaggerModule.createDocument(app, config));
 
